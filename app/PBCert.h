@@ -10,6 +10,12 @@ extern NSString *const PBCertReadyNotification;   // main; the server certificat
 @interface PBCert : NSObject
 + (instancetype)shared;
 
+// Main, at launch, before anything reads PhotoBeam's files. The secure address's files and keys, the paired phones
+// and the history belong to the device that made them. Copied to another device (iOS 6 Clone copies /var/mobile),
+// every copy would share one public name whose address record points at whichever copy asked last, so the others
+// could never reach their secure address. Anything not made on this device is thrown away and made again.
++ (void)claimForThisDevice;
+
 // Main. Makes (or checks) the CA and the server certificate for `address` and `host` ("Taylors-iPhone", or nil) in
 // the background, then posts PBCertReadyNotification. Cheap when nothing changed.
 - (void)prepareForAddress:(NSString *)address host:(NSString *)host;

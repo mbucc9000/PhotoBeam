@@ -7,6 +7,7 @@
 #import "PBTrust.h"
 #import "PBDeletes.h"
 #import "PBLog.h"
+#import "PBCert.h"
 
 // iOS 6 gives a backgrounded app about 10 minutes. Sharing stops a little before the end, and the task ends a
 // moment after that, so no connection thread is inside the Photos store (Photos.sqlite, outside any container)
@@ -27,6 +28,7 @@
 	NSString *version = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"];
 	PBLog(@"launch, version %@", version ?: @"?");
 
+	[PBCert claimForThisDevice];   // before anything reads the secure address's files or the paired phones
 	self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
 	self.window.backgroundColor = [UIColor blackColor];
 	_main = [[PBMainViewController alloc] init];   // becomes the server delegate before the server starts

@@ -7,6 +7,8 @@
 #include <dlfcn.h>
 #import <UIKit/UIKit.h>
 #include <arpa/inet.h>
+#include <ifaddrs.h>
+#include <net/if_dl.h>
 #include <sys/stat.h>
 
 NSString *const PBCertReadyNotification = @"PBCertReadyNotification";
@@ -886,6 +888,87 @@ static NSString *PBPublicId(NSString *dir) {
 			[fm removeItemAtPath:[PBTLSDir() stringByAppendingPathComponent:f] error:NULL];   // replaces the old one
 		PBLog(@"tls: secure address reset");
 	});
+}
+
+#pragma mark - this device
+
+static NSString *PBHashHex(NSString *s) {
+	NSData *d = [s dataUsingEncoding:NSUTF8StringEncoding];
+	unsigned char md[CC_SHA256_DIGEST_LENGTH];
+	CC_SHA256(d.bytes, (CC_LONG)d.length, md);
+	NSMutableString *hex = [NSMutableString stringWithCapacity:2 * sizeof md];
+	for (size_t i = 0; i < sizeof md; i++) [hex appendFormat:@"%02x", md[i]];
+	return hex;
+}
+
+// Hashes of this device's UDID (MobileGestalt) and of its Wi-Fi MAC address; either may be missing.
+static NSDictionary *PBDeviceTags(void) {
+	NSMutableDictionary *out = [NSMutableDictionary dictionary];
+	void *h = dlopen("/usr/lib/libMobileGestalt.dylib", RTLD_LAZY);
+	CFTypeRef (*copyAnswer)(CFStringRef) = h ? (CFTypeRef (*)(CFStringRef))dlsym(h, "MGCopyAnswer") : NULL;
+	if (copyAnswer) {
+		CFTypeRef v = copyAnswer(CFSTR("UniqueDeviceID"));
+		if (v) {
+			if (CFGetTypeID(v) == CFStringGetTypeID() && CFStringGetLength((CFStringRef)v) >= 20)
+				out[@"udid"] = PBHashHex([NSString stringWithFormat:@"udid:%@", (__bridge NSString *)v]);
+			CFRelease(v);
+		}
+	}
+	struct ifaddrs *list = NULL;
+	if (getifaddrs(&list) == 0) {
+		for (struct ifaddrs *i = list; i; i = i->ifa_next) {
+			if (!i->ifa_addr || i->ifa_addr->sa_family != AF_LINK || strcmp(i->ifa_name, "en0") != 0) continue;
+			struct sockaddr_dl *sdl = (struct sockaddr_dl *)i->ifa_addr;
+			if (sdl->sdl_alen == 6) {
+				const unsigned char *m = (const unsigned char *)LLADDR(sdl);
+				if (m[0] | m[1] | m[2] | m[3] | m[4] | m[5])
+					out[@"mac"] = PBHashHex([NSString stringWithFormat:@"mac:%02x%02x%02x%02x%02x%02x",
+					                         m[0], m[1], m[2], m[3], m[4], m[5]]);
+			}
+			break;
+		}
+		freeifaddrs(list);
+	}
+	return out;
+}
+
++ (void)claimForThisDevice {
+	NSFileManager *fm = [NSFileManager defaultManager];
+	NSString *base = PBDataDirectory();
+	NSString *path = [base stringByAppendingPathComponent:@"Device.plist"];
+	NSDictionary *mine = PBDeviceTags();
+	if (!mine.count) {
+		PBLogE(@"device: this device's ID can't be read; files kept");
+		return;
+	}
+	NSDictionary *saved = [NSDictionary dictionaryWithContentsOfFile:path];
+	BOOL same = NO, differ = NO;
+	for (NSString *k in mine) {
+		NSString *s = saved[k];
+		if (![s isKindOfClass:[NSString class]]) continue;
+		if ([s isEqualToString:mine[k]]) same = YES;
+		else differ = YES;
+	}
+	NSArray *files = @[ @"Trusted.plist", @"History.plist" ];
+	BOOL had = [fm fileExistsAtPath:PBTLSDir()];
+	for (NSString *f in files) had = had || [fm fileExistsAtPath:[base stringByAppendingPathComponent:f]];
+	NSMutableDictionary *merged = [NSMutableDictionary dictionaryWithDictionary:saved ?: @{}];
+	if (same || (saved && !differ) || (!saved && !had)) {
+		// made here (or nothing to compare yet): just remember any ID read for the first time
+		[merged addEntriesFromDictionary:mine];
+		if (![merged isEqualToDictionary:saved ?: @{}]) [merged writeToFile:path atomically:YES];
+		return;
+	}
+	PBLog(@"device: %@; making a new secure address", saved ? @"these files came from another device"
+	                                                      : @"files from before 1.0.3 may be a copy");
+	PBDeleteServerCert();
+	SecItemDelete((__bridge CFDictionaryRef)@{ (__bridge id)kSecClass: (__bridge id)kSecClassCertificate,
+	                                          (__bridge id)kSecAttrLabel: kPBPublicLabel });
+	PBDeleteKeys(kPBServerTag);
+	PBDeleteKeys(kPBCATag);
+	[fm removeItemAtPath:PBTLSDir() error:NULL];
+	for (NSString *f in files) [fm removeItemAtPath:[base stringByAppendingPathComponent:f] error:NULL];
+	[mine writeToFile:path atomically:YES];
 }
 
 @end
