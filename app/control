@@ -1,0 +1,9 @@
+Package: com.mbucc9000.photobeam
+Name: PhotoBeam
+Version: 1.0.2
+Architecture: iphoneos-arm
+Description: Move photos and videos from this iPhone or iPod touch to your newer phone over Wi-Fi. Open PhotoBeam, type the address it shows into Safari on the same Wi-Fi, then tap Save Photos and they go straight into Photos. Afterwards you can delete them from this device (you confirm here). Photos can go the other way too.
+Author: mbucc9000
+Maintainer: mbucc9000
+Section: Utilities
+Depends: firmware (>= 6.0)

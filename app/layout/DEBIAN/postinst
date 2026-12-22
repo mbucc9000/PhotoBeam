@@ -1,0 +1,14 @@
+#!/bin/sh
+# The helper only binds port 80 for the app (ports below 1024 need root) and hands the socket back, so it runs as
+# root (setuid). It takes one argument: the Wi-Fi IPv4 address.
+chown root:wheel /usr/libexec/photobeambind
+chmod 4755 /usr/libexec/photobeambind
+# Make SpringBoard pick up the app: on a first install, and once when coming from a version before 1.0.2, where the
+# home screen label changed. Never on other upgrades, and never run uicache as root: it can hide sideloaded apps from
+# the home screen.
+if [ "$1" = "configure" ]; then
+	if [ -z "$2" ] || dpkg --compare-versions "$2" lt 1.0.2; then
+		su mobile -c uicache 2>/dev/null
+	fi
+fi
+exit 0

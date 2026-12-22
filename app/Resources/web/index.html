@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="same-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="format-detection" content="telephone=no">
+<title>PhotoBeam</title>
+<link rel="icon" type="image/png" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v=1.0.0">
+<link rel="stylesheet" href="/static/portal.css?v=1.0.0">
+<script src="/static/portal.js?v=1.0.0" defer></script>
+</head>
+<body data-screen="boot">
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3b3f"/><stop offset="1" stop-color="#0c0c0e"/>
+    </linearGradient>
+    <linearGradient id="g-phone-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d8fd0"/><stop offset="1" stop-color="#1d3f78"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-camera" viewBox="0 0 16 16">
+    <path d="M5.6 3.2 6.5 2h3l.9 1.2H13c.8 0 1.4.6 1.4 1.4v7c0 .8-.6 1.4-1.4 1.4H3c-.8 0-1.4-.6-1.4-1.4v-7c0-.8.6-1.4 1.4-1.4z"/>
+    <circle cx="8" cy="8.1" r="3" fill="#fff" fill-opacity=".9"/><circle cx="8" cy="8.1" r="1.9"/>
+  </symbol>
+  <symbol id="i-photos" viewBox="0 0 16 16">
+    <path d="M3 2.5h9.5c.3 0 .5.2.5.5v.8H3.6c-.6 0-1.1.5-1.1 1.1v7.6h-.1c-.3 0-.5-.2-.5-.5V3c0-.3.2-.5.5-.5z" opacity=".55"/>
+    <rect x="3.5" y="4.8" width="11" height="9" rx=".8"/>
+    <path d="M4.8 12.4 7.4 9l1.8 2.1 1.4-1.4 2.6 2.7z" fill="#fff" fill-opacity=".9"/><circle cx="11.6" cy="7.2" r="1.1" fill="#fff" fill-opacity=".9"/>
+  </symbol>
+  <symbol id="i-album" viewBox="0 0 16 16">
+    <path d="M3.2 1.8h9.3c.6 0 1 .4 1 1v10.4c0 .6-.4 1-1 1H3.2c-.6 0-1-.4-1-1V2.8c0-.6.4-1 1-1z"/>
+    <rect x="4.6" y="4" width="6.8" height="5.4" rx=".4" fill="#fff" fill-opacity=".9"/>
+    <path d="M5.3 8.8 7 6.6l1.1 1.3.9-.9 1.7 1.8z"/><path d="M3.6 1.8v12.4" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+  </symbol>
+  <symbol id="i-stream" viewBox="0 0 16 16">
+    <path d="M4.4 12.8C2.5 12.8 1 11.4 1 9.6c0-1.6 1.2-3 2.8-3.2C4.3 4.4 6 3 8.1 3c2.2 0 4 1.6 4.4 3.6 1.4.2 2.5 1.4 2.5 2.9 0 1.8-1.4 3.3-3.2 3.3z"/>
+  </symbol>
+  <symbol id="i-down" viewBox="0 0 16 16">
+    <path d="M7 1.8h2v6.3l2.2-2.2 1.4 1.4L8 11.9 3.4 7.3l1.4-1.4L7 8.1z"/><path d="M2 12.2h12v2H2z"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16">
+    <path d="M1.5 3.6c0-.6.4-1 1-1h3.6l1.4 1.5h6c.6 0 1 .4 1 1v7.8c0 .6-.4 1-1 1h-11c-.6 0-1-.4-1-1z"/>
+    <path d="M1.5 6.2h13" stroke="#fff" stroke-opacity=".5" stroke-width=".9"/>
+  </symbol>
+  <symbol id="i-import" viewBox="0 0 16 16">
+    <path d="M7 1.5h2v5.6l1.9-1.9 1.3 1.3L8 10.7 3.8 6.5l1.3-1.3L7 7.1z"/>
+    <path d="M1.5 9.5h3.2l1 1.8h4.6l1-1.8h3.2v4c0 .6-.4 1-1 1h-11c-.6 0-1-.4-1-1z"/>
+  </symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16">
+    <rect x="2" y="2" width="5" height="5" rx=".8"/><rect x="9" y="2" width="5" height="5" rx=".8"/>
+    <rect x="2" y="9" width="5" height="5" rx=".8"/><rect x="9" y="9" width="5" height="5" rx=".8"/>
+  </symbol>
+  <symbol id="i-up" viewBox="0 0 16 16">
+    <path d="M7 14.2h2V7.9l2.2 2.2 1.4-1.4L8 4.1 3.4 8.7l1.4 1.4L7 7.9z"/><path d="M2 1.8h12v2H2z"/>
+  </symbol>
+  <symbol id="i-pic" viewBox="0 0 16 16">
+    <path d="M2.5 3h11c.6 0 1 .4 1 1v8c0 .6-.4 1-1 1h-11c-.6 0-1-.4-1-1V4c0-.6.4-1 1-1zm.5 1.5v6.2l3-3.4 2.2 2.4 1.6-1.5 3.2 3.3V4.5zm8.3 1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16">
+    <path d="M6.2 1.5h3.6l.6 1.3H14v1.6H2V2.8h3.6zM3.2 5.4h9.6l-.7 8.2c-.1.6-.5.9-1 .9H4.9c-.5 0-.9-.3-1-.9zm2.6 1.4.3 6h1.2l-.2-6zm3.2 0-.2 6h1.2l.3-6z"/>
+  </symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M3.4 5.4 4.6 4.2 8 7.6l3.4-3.4 1.2 1.2L8 10z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="12.8" cy="8" r="1.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M7.1 2h1.8v5.1H14v1.8H8.9V14H7.1V8.9H2V7.1h5.1z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M6.4 12.3 2.4 8.3l1.3-1.3 2.7 2.7 5.9-6.4 1.3 1.2z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 16 16"><path d="M7.2 1.6h1.6v7.6H7.2z"/><path d="M8 .6 11.3 3.9l-1.1 1.1L8 2.8 5.8 5 4.7 3.9z"/><path d="M3 6.2h2.4v1.4H4.4v5.8h7.2V7.6h-1V6.2H13v8.6H3z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 2.6v10.8L13.4 8z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 16 16">
+    <rect x="1.2" y="4" width="9.4" height="8" rx="1.4"/><path d="m11.4 7 3.6-2.2v6.4L11.4 9z"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 16 16">
+    <path d="M4.2 3 8 6.8 11.8 3 13 4.2 9.2 8l3.8 3.8-1.2 1.2L8 9.2 4.2 13 3 11.8 6.8 8 3 4.2z"/>
+  </symbol>
+  <symbol id="i-left" viewBox="0 0 16 16"><path d="M10.6 1.8 12.2 3.4 7.6 8l4.6 4.6-1.6 1.6L4.4 8z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="M5.4 1.8 3.8 3.4 8.4 8l-4.6 4.6 1.6 1.6L11.6 8z"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 16 16">
+    <path d="M3.5 1.2h6.3L13 4.4v10c0 .3-.2.5-.5.5h-9a.5.5 0 0 1-.5-.5V1.7c0-.3.2-.5.5-.5z"/>
+    <path d="M7 1.2h1.2v1H7zm1.2 1H9.4v1H8.2zM7 3.2h1.2v1H7zm1.2 1H9.4v1H8.2zM7 5.2h1.2v1H7zm0 1.6h2.4v3.4H7z" fill="#fff" fill-opacity=".85"/>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 20 40">
+    <rect x="1" y="1" width="18" height="38" rx="3.6" fill="url(#g-phone-body)" stroke="#d9dbdf" stroke-width="1.1"/>
+    <rect x="2.9" y="6.6" width="14.2" height="25.6" rx=".4" fill="url(#g-phone-screen)"/>
+    <path d="M2.9 6.6h14.2v9.5L2.9 21.8z" fill="#fff" fill-opacity=".16"/>
+    <rect x="8" y="3.4" width="4" height=".9" rx=".45" fill="#55575c"/>
+    <circle cx="10" cy="35.6" r="1.75" fill="none" stroke="#5b5d62" stroke-width=".7"/>
+  </symbol>
+</svg>
+
+<!-- The app: top bar, photo grid, select toolbar -->
+<div id="app" class="app" aria-hidden="true">
+  <header class="topbar" id="topbar">
+    <button type="button" class="title-btn" id="album-btn" aria-haspopup="dialog">
+      <span class="title-line"><span class="title-text" id="album-title">Camera Roll</span><svg class="title-chev"><use href="#i-chev"/></svg></span>
+      <span class="title-sub" id="title-sub">&nbsp;</span>
+    </button>
+    <span class="sel-title" id="sel-title">Select Items</span>
+    <div class="top-actions">
+      <button type="button" class="round-btn" id="btn-add" hidden aria-label="Add photos and videos" title="Add photos and videos"><svg><use href="#i-plus"/></svg></button>
+      <button type="button" class="pill-btn" id="btn-select">Select</button>
+      <button type="button" class="round-btn" id="btn-more" aria-label="More" title="More"><svg><use href="#i-more"/></svg></button>
+    </div>
+  </header>
+
+  <main class="page-main" id="main">
+    <div class="days" id="days"></div>
+    <div class="grid-foot" id="grid-foot"></div>
+    <div class="table-msg" id="table-msg" hidden>
+      <div class="spinner dark" id="table-spin"></div>
+      <div class="table-msg-text" id="table-msg-text"></div>
+    </div>
+  </main>
+
+  <!-- The dock: the big Save Photos button, always there; in select mode also Select All and Delete -->
+  <nav class="dock" id="dock" aria-label="Save">
+    <div class="dock-row">
+      <button type="button" class="bar-btn" id="sel-all">Select All</button>
+      <button type="button" class="bar-btn danger" id="sel-delete" disabled>Delete</button>
+    </div>
+    <button type="button" class="save-big" id="save-big"><svg><use href="#i-down"/></svg><span id="save-big-label">Save Photos</span></button>
+  </nav>
+
+  <button type="button" class="status-job" id="status-job" hidden><span class="spinner dark"></span><span id="status-job-text"></span></button>
+  <div class="drawer" id="drawer" aria-live="polite">
+    <div class="drawer-lip">
+      <div class="drawer-title" id="drawer-title">Transfers</div>
+      <button type="button" class="pill-btn" id="drawer-hide">Hide</button>
+    </div>
+    <div class="drawer-body" id="jobs"></div>
+  </div>
+</div>
+
+<!-- Cards: connecting, pairing, photo access -->
+<div class="cards" id="cards">
+  <div class="card-stage">
+    <div class="iphone" id="iphone">
+      <div class="iphone-ear"></div><div class="iphone-cam"></div>
+      <div class="iphone-screen" id="iphone-screen">
+        <div class="ios-status"><span>9:41 AM</span></div>
+        <div class="ios-wall"></div>
+        <div class="ios-app"><span class="ios-app-icon"></span><span class="ios-app-name">Save Photos</span></div>
+        <div class="ios-alert" id="ios-alert">
+          <div class="ios-alert-title" id="ios-alert-title">Allow this device?</div>
+          <div class="ios-alert-text" id="ios-alert-text" hidden></div>
+          <div class="ios-alert-btns"><span class="ios-btn">Don't Allow</span><span class="ios-btn allow">Allow</span></div>
+        </div>
+        <div class="ios-done" id="ios-done"></div>
+        <div class="ios-privacy" id="ios-privacy">
+          <div class="ios-nav">Photos</div>
+          <div class="ios-group"><span>Save Photos</span><span class="ios-switch"></span></div>
+        </div>
+      </div>
+      <div class="iphone-home"></div>
+    </div>
+    <h1 class="card-title" id="card-title">Connecting</h1>
+    <div class="pair-code" id="pair-code" hidden role="img" aria-label=""></div>
+    <p class="card-text" id="card-text">&nbsp;</p>
+    <div class="card-wait" id="card-wait"><span class="spinner dark"></span><span id="card-wait-text">Waiting</span></div>
+    <button type="button" class="big-btn" id="card-retry" hidden>Try Again</button>
+  </div>
+</div>
+
+<!-- Viewer -->
+<div class="viewer" id="viewer" hidden>
+  <div class="v-stage" id="v-stage"><div class="v-slide" id="v-slide"></div></div>
+  <div class="v-top">
+    <button type="button" class="v-round" id="v-close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <div class="v-pos" id="v-pos"></div>
+    <span class="v-round-space"></span>
+  </div>
+  <button type="button" class="v-nav prev" id="v-prev" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
+  <button type="button" class="v-nav next" id="v-next" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+  <div class="v-bottom">
+    <div class="v-tip" id="v-tip" hidden></div>
+    <div class="v-info"><div class="v-name" id="v-name"></div><div class="v-meta" id="v-meta"></div></div>
+    <div class="v-actions">
+      <button type="button" class="v-btn" id="v-save"><svg><use href="#i-share"/></svg><span>Save</span></button>
+      <button type="button" class="v-btn danger" id="v-delete"><svg><use href="#i-trash"/></svg><span>Delete</span></button>
+      <button type="button" class="v-btn plain" id="v-skip" hidden>Skip</button>
+      <button type="button" class="v-btn strong" id="v-done" hidden>Saved</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lost connection -->
+<div class="lost" id="lost" hidden>
+  <div class="hud">
+    <div class="hud-icon"><svg class="hud-phone"><use href="#i-phone"/></svg><span class="hud-slash"></span></div>
+    <div class="hud-title" id="lost-title">Can't reach PhotoBeam</div>
+    <div class="hud-text">Make sure PhotoBeam is open on it and you're on the same Wi-Fi.</div>
+    <div class="hud-wait"><span class="spinner"></span>Trying again&hellip;</div>
+  </div>
+</div>
+
+<!-- Drop overlay (computers) -->
+<div class="drop" id="drop" hidden>
+  <div class="drop-frame">
+    <div class="drop-plaque">
+      <div class="drop-art"><svg class="drop-phone"><use href="#i-phone"/></svg><svg class="drop-arrow"><use href="#i-down"/></svg></div>
+      <div class="drop-title" id="drop-title">Drop to add to PhotoBeam</div>
+      <div class="drop-text" id="drop-text">Photos and videos go to the Camera Roll.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom sheet: albums, menu, save options, delete -->
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-card" id="sheet-card">
+      <div class="sheet-head" id="sheet-head">
+        <div class="sheet-icon" id="sheet-icon" hidden><svg><use href="#i-trash"/></svg></div>
+        <div class="sheet-title" id="sheet-title"></div>
+        <div class="sheet-text" id="sheet-text"></div>
+        <ol class="sheet-steps" id="sheet-steps" hidden></ol>
+        <ul class="sheet-notes" id="sheet-notes" hidden></ul>
+        <div class="sheet-wait" id="sheet-wait" hidden><span class="spinner dark"></span><span id="sheet-wait-text"></span></div>
+        <div class="bar sheet-bar" id="sheet-bar" hidden><div class="fill" id="sheet-fill"></div></div>
+        <button type="button" class="sheet-fp" id="sheet-fp" hidden></button>
+      </div>
+      <div class="sheet-list" id="sheet-list"></div>
+    </div>
+    <button type="button" class="sheet-cancel" id="sheet-cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- Alert -->
+<div class="alert-wrap" id="alert" hidden>
+  <div class="alert" role="alertdialog" aria-labelledby="alert-title">
+    <div class="alert-title" id="alert-title"></div>
+    <div class="alert-text" id="alert-text"></div>
+    <div class="alert-btns" id="alert-btns"></div>
+  </div>
+</div>
+
+<!-- After a save: offer to delete -->
+<div class="offer" id="offer" hidden role="status">
+  <div class="offer-text" id="offer-text"></div>
+  <div class="offer-btns">
+    <button type="button" class="pill-btn" id="offer-keep">Keep</button>
+    <button type="button" class="pill-btn danger" id="offer-delete">Delete</button>
+  </div>
+</div>
+
+<!-- One-time hint: set up saving straight to Photos (iPhone on the plain address) -->
+<div class="hint" id="hint" hidden role="status">
+  <div class="hint-text">Save straight to Photos with a one-time setup.</div>
+  <div class="offer-btns">
+    <button type="button" class="pill-btn" id="hint-later">Not Now</button>
+    <button type="button" class="pill-btn main" id="hint-setup">Set Up</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<form id="zip-form" method="post" action="/api/zip" hidden>
+  <input type="hidden" name="ids" id="zip-ids">
+  <input type="hidden" name="name" id="zip-name">
+  <input type="hidden" name="job" id="zip-job">
+</form>
+<input type="file" id="file-pick" multiple hidden accept="image/*,video/*">
+<noscript><p class="noscript">PhotoBeam needs JavaScript turned on in this browser.</p></noscript>
+</body>
+</html>
